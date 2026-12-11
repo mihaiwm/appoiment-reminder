@@ -28,6 +28,11 @@ export default defineConfig({
       ...responseStore.applicationWorker.env,
       ASSETS: bindings.assets(),
       IMAGES: bindings.images(),
+      AUTH0_DOMAIN: bindings.secret(),
+      AUTH0_CLIENT_ID: bindings.secret(),
+      AUTH0_CLIENT_SECRET: bindings.secret(),
+      AUTH0_SECRET: bindings.secret(),
+      APP_BASE_URL: bindings.secret(),
     },
   }),
 });
