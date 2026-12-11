@@ -28,6 +28,11 @@ export default defineConfig({
       ...responseStore.applicationWorker.env,
       ASSETS: bindings.assets(),
       IMAGES: bindings.images(),
+      DB: bindings.d1({
+        name: "demo-project",
+        id: "f4402acb-2374-4d76-be58-f7bca9a7d03d",
+        dev: { remote: true },
+      }),
       AUTH0_DOMAIN: bindings.secret(),
       AUTH0_CLIENT_ID: bindings.secret(),
       AUTH0_CLIENT_SECRET: bindings.secret(),

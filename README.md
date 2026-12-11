@@ -25,3 +25,15 @@ to `/auth/login`. Auth0 routes remain public. API routes are not protected by
 this redirect and must verify the session and permissions themselves. Server
 actions and data access must also enforce authorization independently.
 
+## D1 database
+
+The `DB` binding connects the Worker to the existing `demo-project` D1 database.
+Local development also uses this remote database; writes affect its real data.
+Authenticate with `npx cf auth login` before running `npm run dev`. Remove
+`dev: { remote: true }` from the binding to use a separate local database instead.
+
+Access the binding from server-side code with
+`import { env } from "cloudflare:workers"` and use `env.DB.prepare(...)` to run
+queries. Bind user-supplied values with `.bind(...)`, and check authentication
+and permissions before accessing or returning user data.
+
